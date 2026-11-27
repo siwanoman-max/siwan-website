@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIWAN | Smart Bio-Composite Coating & Climate Sensing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F6F3EC;
+      --bg-card: #FFFFFF;
+      --bg-dark: #0D2B1D;
+      --bg-dark-card: #143A28;
+      --accent-green: #1E5631;
+      --accent-lime: #6BBF59;
+      --text-dark: #112219;
+      --text-muted: #4A5D52;
+      --text-light: #F6F3EC;
+      --text-light-muted: #B9CEC2;
+      --border-soft: rgba(17, 34, 25, 0.1);
+      --border-dark: rgba(246, 243, 236, 0.14);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body.ar {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 243, 236, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      padding: 3px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-green);
+    }
+
+    .lang-btn {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .lang-btn:hover {
+      background: var(--accent-green);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 76px 0 64px;
+      background: radial-gradient(circle at 85% 15%, rgba(107, 191, 89, 0.14), transparent 45%),
+                  var(--bg-cream);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(30, 86, 49, 0.1);
+      color: var(--accent-green);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: var(--bg-dark);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .btn-primary {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 13px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-green);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--bg-dark);
+      border: 1.5px solid var(--bg-dark);
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(13, 43, 29, 0.06);
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .kpi-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent-green);
+    }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hero-visual {
+      background: #fff;
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 20px 50px rgba(13, 43, 29, 0.08);
+      text-align: center;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      max-height: 410px;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    .visual-caption {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-dark {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .sec-tag {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 800;
+      color: var(--accent-green);
+      margin-bottom: 10px;
+    }
+
+    .section-dark .sec-tag {
+      color: var(--accent-lime);
+    }
+
+    .sec-title {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .sec-sub {
+      color: var(--text-muted);
+      max-width: 680px;
+      font-size: 1.02rem;
+      margin-bottom: 42px;
+    }
+
+    .section-dark .sec-sub {
+      color: var(--text-light-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .section-dark .card {
+      background: var(--bg-dark-card);
+      border-color: var(--border-dark);
+    }
+
+    .card-num {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent-green);
+      margin-bottom: 10px;
+    }
+
+    .section-dark .card-num {
+      color: var(--accent-lime);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .section-dark .card p {
+      color: var(--text-light-muted);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .spec-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 0.95rem;
+      color: var(--text-light-muted);
+    }
+
+    .spec-list li strong {
+      color: #fff;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-soft);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: start;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.94rem;
+    }
+
+    th {
+      background: #EEF2EC;
+      font-weight: 800;
+      color: var(--bg-dark);
+    }
+
+    td.highlight {
+      background: rgba(30, 86, 49, 0.08);
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .media-box {
+      border: 2px dashed rgba(30, 86, 49, 0.28);
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .media-box img {
+      max-width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .media-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 56px 0 32px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-contact a {
+      display: block;
+      color: var(--accent-lime);
+      text-decoration: none;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-light-muted);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .split-grid, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <img src="logo.png" alt="SIWAN Logo" onerror="this.style.display='none'" />
+        <span>SIWAN | صوان</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#problem" data-i18n="nav_problem">The Problem</a></li>
+          <li><a href="#solution" data-i18n="nav_solution">Solution</a></li>
+          <li><a href="#tech" data-i18n="nav_tech">Smart Tech & MVP</a></li>
+          <li><a href="#traction" data-i18n="nav_traction">Traction</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="lang-btn" id="langToggle" type="button">العربية</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge" data-i18n="hero_badge">ClimateTech & Smart Materials · Sultanate of Oman</div>
+        <h1 data-i18n="hero_title">From Plant Waste to Smart Self-Healing Coatings</h1>
+        <p data-i18n="hero_desc">
+          SIWAN transforms upcycled plant waste and Omani Frankincense extract into a VOC-free, human-safe 4-in-1 bio-composite coating—paired with climate-sensing intelligence to optimize formulation dosage for walls and metals.
+        </p>
+        <div class="hero-actions">
+          <a href="#tech" class="btn-primary" data-i18n="btn_explore">Explore Tech & MVP</a>
+          <a href="#contact" class="btn-secondary" data-i18n="btn_talk">Get in Touch</a>
+        </div>
+        <div class="hero-kpis">
+          <div>
+            <div class="kpi-num">4-in-1</div>
+            <div class="kpi-label" data-i18n="kpi_1">Thermal, Self-Healing, Anti-Rust & Anti-Mold</div>
+          </div>
+          <div>
+            <div class="kpi-num">0% VOCs</div>
+            <div class="kpi-label" data-i18n="kpi_2">VOC-Free & Human-Safe Formula</div>
+          </div>
+          <div>
+            <div class="kpi-num">Up to 25%</div>
+            <div class="kpi-label" data-i18n="kpi_3">Cooling Energy Reduction</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="product.jpg" alt="SIWAN Bio-Composite Coating Bucket" onerror="this.src='logo.png'" />
+        <div class="visual-caption" data-i18n="hero_img_cap">SIWAN Bio-Composite Coating — Sustainable Formula with Omani Frankincense</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="container">
+      <div class="sec-tag" data-i18n="prob_tag">01 · THE PROBLEM</div>
+      <h2 class="sec-title" data-i18n="prob_title">Harsh Climates, Toxic Paints & Unutilized Plant Waste</h2>
+      <p class="sec-sub" data-i18n="prob_sub">
+        Buildings and industrial facilities in hot, humid regions face recurring structural and energy challenges while conventional coatings rely on fixed formulas and harmful chemicals.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">01</div>
+          <h3 data-i18n="prob_c1_t">High Cooling Loads & Degradation</h3>
+          <p data-i18n="prob_c1_d">Extreme heat, humidity, surface micro-cracks, rust, corrosion, and mold drive up cooling energy bills and maintenance costs.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <h3 data-i18n="prob_c2_t">Toxic VOCs & Static Formulas</h3>
+          <p data-i18n="prob_c2_d">Traditional coatings release volatile organic compounds (VOCs) and apply one-size-fits-all chemistry regardless of local climate conditions.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">03</div>
+          <h3 data-i18n="prob_c3_t">Untapped Plant Waste</h3>
+          <p data-i18n="prob_c3_d">Large volumes of plant waste remain underutilized instead of being converted into high-value sustainable construction materials.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solution" class="section-dark">
+    <div class="container">
+      <div class="sec-tag" data-i18n="sol_tag">02 · OUR SOLUTION</div>
+      <h2 class="sec-title" data-i18n="sol_title">One Sustainable Coating. Four Core Protections.</h2>
+      <p class="sec-sub" data-i18n="sol_sub">
+        Engineered for walls and metals by upcycling plant waste and integrating Omani Frankincense extract for healthier indoor environments.
+      </p>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-num">INSULATION</div>
+          <h3 data-i18n="sol_1_t">Thermal Barrier</h3>
+          <p data-i18n="sol_1_d">Reduces heat transfer and lowers cooling energy demand and HVAC-related emissions.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">SELF-HEALING</div>
+          <h3 data-i18n="sol_2_t">Auto Micro-Crack Repair</h3>
+          <p data-i18n="sol_2_d">Automatically addresses minor scratches and micro-cracks to extend surface lifespan and cut maintenance.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">PROTECTION</div>
+          <h3 data-i18n="sol_3_t">Anti-Rust, Corrosion & Mold</h3>
+          <p data-i18n="sol_3_d">Protects walls and metals against rust, corrosion, and mold growth under demanding weather conditions.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">WELLBEING</div>
+          <h3 data-i18n="sol_4_t">Frankincense & VOC-Free</h3>
+          <p data-i18n="sol_4_d">Zero VOCs with Omani Frankincense extract that purifies indoor air, eases stress, and supports human wellbeing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech" class="section-dark" style="padding-top: 0;">
+    <div class="container">
+      <div class="split-grid">
+        <div class="card">
+          <div class="sec-tag" data-i18n="tech_tag1">03A · CLIMATE-SENSING & AI DOSAGE</div>
+          <h3 style="font-size: 1.4rem;" data-i18n="tech_h1">Data-Driven Formulation & Dosage Optimization</h3>
+          <p data-i18n="tech_p1">
+            Rather than relying on fixed ratios across every environment, SIWAN pairs climate-sensing hardware with an AI-assisted dosage model that evaluates environmental parameters (such as temperature and humidity) to calculate optimal formulation ratios and minimize material waste.
+          </p>
+          <ul class="spec-list">
+            <li data-i18n="tech_l1"><strong>Climate Sensing:</strong> Reads ambient temperature, humidity, and site conditions.</li>
+            <li data-i18n="tech_l2"><strong>AI Dosage Model:</strong> Recommends tailored mix/application ratios per facility.</li>
+            <li data-i18n="tech_l3"><strong>Waste Reduction:</strong> Prevents over-application and improves cost efficiency.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="sec-tag" data-i18n="tech_tag2">03B · FUNCTIONAL MVP & LAB VALIDATION</div>
+          <h3 style="font-size: 1.4rem;" data-i18n="tech_h2">Tested Prototypes Ready for Pilot Scaling</h3>
+          <p data-i18n="tech_p2">
+            Our working MVP combines lab-tested bio-composite coating samples for walls and metals with our climate-sensing dosage workflow.
+          </p>
+          <ul class="spec-list">
+            <li data-i18n="mvp_l1"><strong>Characterization:</strong> Validated via FTIR and UV-Vis laboratory analysis.</li>
+            <li data-i18n="mvp_l2"><strong>Substrates:</strong> Formulated for architectural walls and metal surfaces.</li>
+            <li data-i18n="mvp_l3"><strong>Next Step:</strong> IP protection filing and commercial B2B pilot deployments.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="sec-tag" data-i18n="cmp_tag">04 · COMPETITIVE EDGE</div>
+      <h2 class="sec-title" data-i18n="cmp_title">How SIWAN Compares to Conventional Coatings</h2>
+      <p class="sec-sub" data-i18n="cmp_sub">
+        Built for sustainable construction, lower lifecycle maintenance, and healthier indoor spaces.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_feat">Feature</th>
+              <th data-i18n="th_conv">Conventional Paints</th>
+              <th data-i18n="th_siwan">SIWAN (Bio-Composite + Sensing)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="r1_c1">Raw Material Origin</td>
+              <td data-i18n="r1_c2">Petrochemical / imported blends</td>
+              <td class="highlight" data-i18n="r1_c3">Upcycled plant waste + Omani Frankincense</td>
+            </tr>
+            <tr>
+              <td data-i18n="r2_c1">VOCs & Indoor Health</td>
+              <td data-i18n="r2_c2">Often emits VOCs / harsh odors</td>
+              <td class="highlight" data-i18n="r2_c3">VOC-free, human-safe, indoor air & stress relief</td>
+            </tr>
+            <tr>
+              <td data-i18n="r3_c1">Surface Protection</td>
+              <td data-i18n="r3_c2">Single-purpose / rigid film</td>
+              <td class="highlight" data-i18n="r3_c3">Thermal insulation + self-healing + anti-rust & anti-mold</td>
+            </tr>
+            <tr>
+              <td data-i18n="r4_c1">Dosage Adaptation</td>
+              <td data-i18n="r4_c2">Static one-size-fits-all formula</td>
+              <td class="highlight" data-i18n="r4_c3">Climate-sensing & AI-guided dosage optimization</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="traction" style="padding-top: 0;">
+    <div class="container">
+      <div class="sec-tag" data-i18n="tr_tag">05 · TRACTION, AWARDS & LAB EVIDENCE</div>
+      <h2 class="sec-title" data-i18n="tr_title">Proven Recognition & Research Milestones</h2>
+      <p class="sec-sub" data-i18n="tr_sub">
+        Recognized across academic research and innovation competitions, with lab testing and active B2B pilot preparation.
+      </p>
+
+      <div class="grid-3" style="margin-bottom: 28px;">
+        <div class="card">
+          <div class="card-num">1ST PLACE</div>
+          <h3 data-i18n="aw1_t">Scientific Research Day</h3>
+          <p data-i18n="aw1_d">Awarded 1st Place for scientific innovation, material performance, and sustainable impact.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">2ND PLACE</div>
+          <h3 data-i18n="aw2_t">Hackathons & Innovation</h3>
+          <p data-i18n="aw2_d">Secured 2nd Place across competitive hackathons, including Waqd Hackathon at Sultan Qaboos University.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">LAB & IP</div>
+          <h3 data-i18n="aw3_t">FTIR, UV-Vis & IP Roadmap</h3>
+          <p data-i18n="aw3_d">Backed by FTIR and UV-Vis laboratory verification, aroma-isolation research, and IP filing preparation.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="media-box">
+          <img src="lab-results.jpg" alt="FTIR & UV-Vis Lab Validation" onerror="this.style.display='none'" />
+          <p data-i18n="gal_1">Add lab-results.jpg (FTIR / UV-Vis & Lab Testing)</p>
+        </div>
+        <div class="media-box">
+          <img src="awards-1.jpg" alt="Scientific Research Day & Hackathon Awards" onerror="this.style.display='none'" />
+          <p data-i18n="gal_2">Add awards-1.jpg (1st Place & Hackathon Photos)</p>
+        </div>
+        <div class="media-box">
+          <img src="exhibition-1.jpg" alt="SIWAN Exhibition & Prototype Showcase" onerror="this.style.display='none'" />
+          <p data-i18n="gal_3">Add exhibition-1.jpg (Exhibition & Coating Samples)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color: #fff; margin-bottom: 10px;">
+            <img src="logo.png" alt="SIWAN Logo" onerror="this.style.display='none'" />
+            <span>SIWAN | صوان</span>
+          </div>
+          <p style="color: var(--text-light-muted); max-width: 420px; font-size: 0.92rem;" data-i18n="ft_desc">
+            Led by Sara Amer AlOwaisi (Co-Founder & CEO). Building sustainable smart coatings and climate-sensing dosage intelligence from Oman.
+          </p>
+        </div>
+
+        <div class="footer-contact">
+          <strong style="font-size: 1rem;" data-i18n="ft_contact">Contact & Socials</strong>
+          <a href="mailto:siwanoman@gmail.com">siwanoman@gmail.com</a>
+          <a href="https://instagram.com/siwan1.om" target="_blank" rel="noopener">Instagram: @siwan1.om</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="ft_rights">© 2026 SIWAN. All rights reserved.</span>
+        <span data-i18n="ft_loc">Sultanate of Oman</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        langBtn: "العربية",
+        nav_problem: "The Problem",
+        nav_solution: "Solution",
+        nav_tech: "Smart Tech & MVP",
+        nav_traction: "Traction",
+        nav_contact: "Contact",
+        hero_badge: "ClimateTech & Smart Materials · Sultanate of Oman",
+        hero_title: "From Plant Waste to Smart Self-Healing Coatings",
+        hero_desc: "SIWAN transforms upcycled plant waste and Omani Frankincense extract into a VOC-free, human-safe 4-in-1 bio-composite coating—paired with climate-sensing intelligence to optimize formulation dosage for walls and metals.",
+        btn_explore: "Explore Tech & MVP",
+        btn_talk: "Get in Touch",
+        kpi_1: "Thermal, Self-Healing, Anti-Rust & Anti-Mold",
+        kpi_2: "VOC-Free & Human-Safe Formula",
+        kpi_3: "Cooling Energy Reduction",
+        hero_img_cap: "SIWAN Bio-Composite Coating — Sustainable Formula with Omani Frankincense",
+        prob_tag: "01 · THE PROBLEM",
+        prob_title: "Harsh Climates, Toxic Paints & Unutilized Plant Waste",
+        prob_sub: "Buildings and industrial facilities in hot, humid regions face recurring structural and energy challenges while conventional coatings rely on fixed formulas and harmful chemicals.",
+        prob_c1_t: "High Cooling Loads & Degradation",
+        prob_c1_d: "Extreme heat, humidity, surface micro-cracks, rust, corrosion, and mold drive up cooling energy bills and maintenance costs.",
+        prob_c2_t: "Toxic VOCs & Static Formulas",
+        prob_c2_d: "Traditional coatings release volatile organic compounds (VOCs) and apply one-size-fits-all chemistry regardless of local climate conditions.",
+        prob_c3_t: "Untapped Plant Waste",
+        prob_c3_d: "Large volumes of plant waste remain underutilized instead of being converted into high-value sustainable construction materials.",
+        sol_tag: "02 · OUR SOLUTION",
+        sol_title: "One Sustainable Coating. Four Core Protections.",
+        sol_sub: "Engineered for walls and metals by upcycling plant waste and integrating Omani Frankincense extract for healthier indoor environments.",
+        sol_1_t: "Thermal Barrier",
+        sol_1_d: "Reduces heat transfer and lowers cooling energy demand and HVAC-related emissions.",
+        sol_2_t: "Auto Micro-Crack Repair",
+        sol_2_d: "Automatically addresses minor scratches and micro-cracks to extend surface lifespan and cut maintenance.",
+        sol_3_t: "Anti-Rust, Corrosion & Mold",
+        sol_3_d: "Protects walls and metals against rust, corrosion, and mold growth under demanding weather conditions.",
+        sol_4_t: "Frankincense & VOC-Free",
+        sol_4_d: "Zero VOCs with Omani Frankincense extract that purifies indoor air, eases stress, and supports human wellbeing.",
+        tech_tag1: "03A · CLIMATE-SENSING & AI DOSAGE",
+        tech_h1: "Data-Driven Formulation & Dosage Optimization",
+        tech_p1: "Rather than relying on fixed ratios across every environment, SIWAN pairs climate-sensing hardware with an AI-assisted dosage model that evaluates environmental parameters (such as temperature and humidity) to calculate optimal formulation ratios and minimize material waste.",
+        tech_l1: "<strong>Climate Sensing:</strong> Reads ambient temperature, humidity, and site conditions.",
+        tech_l2: "<strong>AI Dosage Model:</strong> Recommends tailored mix/application ratios per facility.",
+        tech_l3: "<strong>Waste Reduction:</strong> Prevents over-application and improves cost efficiency.",
+        tech_tag2: "03B · FUNCTIONAL MVP & LAB VALIDATION",
+        tech_h2: "Tested Prototypes Ready for Pilot Scaling",
+        tech_p2: "Our working MVP combines lab-tested bio-composite coating samples for walls and metals with our climate-sensing dosage workflow.",
+        mvp_l1: "<strong>Characterization:</strong> Validated via FTIR and UV-Vis laboratory analysis.",
+        mvp_l2: "<strong>Substrates:</strong> Formulated for architectural walls and metal surfaces.",
+        mvp_l3: "<strong>Next Step:</strong> IP protection filing and commercial B2B pilot deployments.",
+        cmp_tag: "04 · COMPETITIVE EDGE",
+        cmp_title: "How SIWAN Compares to Conventional Coatings",
+        cmp_sub: "Built for sustainable construction, lower lifecycle maintenance, and healthier indoor spaces.",
+        th_feat: "Feature",
+        th_conv: "Conventional Paints",
+        th_siwan: "SIWAN (Bio-Composite + Sensing)",
+        r1_c1: "Raw Material Origin",
+        r1_c2: "Petrochemical / imported blends",
+        r1_c3: "Upcycled plant waste + Omani Frankincense",
+        r2_c1: "VOCs & Indoor Health",
+        r2_c2: "Often emits VOCs / harsh odors",
+        r2_c3: "VOC-free, human-safe, indoor air & stress relief",
+        r3_c1: "Surface Protection",
+        r3_c2: "Single-purpose / rigid film",
+        r3_c3: "Thermal insulation + self-healing + anti-rust & anti-mold",
+        r4_c1: "Dosage Adaptation",
+        r4_c2: "Static one-size-fits-all formula",
+        r4_c3: "Climate-sensing & AI-guided dosage optimization",
+        tr_tag: "05 · TRACTION, AWARDS & LAB EVIDENCE",
+        tr_title: "Proven Recognition & Research Milestones",
+        tr_sub: "Recognized across academic research and innovation competitions, with lab testing and active B2B pilot preparation.",
+        aw1_t: "Scientific Research Day",
+        aw1_d: "Awarded 1st Place for scientific innovation, material performance, and sustainable impact.",
+        aw2_t: "Hackathons & Innovation",
+        aw2_d: "Secured 2nd Place across competitive hackathons, including Waqd Hackathon at Sultan Qaboos University.",
+        aw3_t: "FTIR, UV-Vis & IP Roadmap",
+        aw3_d: "Backed by FTIR and UV-Vis laboratory verification, aroma-isolation research, and IP filing preparation.",
+        gal_1: "Add lab-results.jpg (FTIR / UV-Vis & Lab Testing)",
+        gal_2: "Add awards-1.jpg (1st Place & Hackathon Photos)",
+        gal_3: "Add exhibition-1.jpg (Exhibition & Coating Samples)",
+        ft_desc: "Led by Sara Amer AlOwaisi (Co-Founder & CEO). Building sustainable smart coatings and climate-sensing dosage intelligence from Oman.",
+        ft_contact: "Contact & Socials",
+        ft_rights: "© 2026 SIWAN. All rights reserved.",
+        ft_loc: "Sultanate of Oman"
+      },
+      ar: {
+        langBtn: "EN",
+        nav_problem: "المشكلة",
+        nav_solution: "الحل",
+        nav_tech: "التقنية والنموذج",
+        nav_traction: "الإنجازات",
+        nav_contact: "تواصل معنا",
+        hero_badge: "تكنولوجيا المناخ والمواد الذكية · سلطنة عُمان",
+        hero_title: "من المخلفات النباتية إلى عوازل ذكية ذاتية الترميم",
+        hero_desc: "يحوّل مشروع صوان (SIWAN) المخلفات النباتية ومستخلص اللبان العُماني إلى طلاء حيوي مركب (4 في 1) خالٍ من المركبات العضوية المتطيرة (VOCs) وصحي للإنسان، مع نظام استشعار مناخي لتحديد الجرعة والتركيبة المناسبة للجدران والمعادن.",
+        btn_explore: "استكشف التقنية والنموذج",
+        btn_talk: "تواصل معنا",
+        kpi_1: "عزل حراري، ترميم ذاتي، مضاد للصدأ والعفن",
+        kpi_2: "خالٍ من VOCs وصحي للإنسان",
+        kpi_3: "خفض استهلاك طاقة التبريد",
+        hero_img_cap: "طلاء صوان الحيوي المركب — تركيبة مستدامة بمستخلص اللبان العُماني",
+        prob_tag: "01 · المشكلة",
+        prob_title: "مناخ قاسٍ، دهانات تقليدية، ومخلفات نباتية غير مستثمرة",
+        prob_sub: "تعاني المباني والمنشآت في الأجواء الحارة والرطبة من ارتفاع تكاليف التبريد وتدهور الأسطح، بينما تعتمد الطلاءات التقليدية على تركيبات ثابتة ومواد كيميائية ضارة.",
+        prob_c1_t: "أعباء تبريد مرتفعة وتآكل الأسطح",
+        prob_c1_d: "الحرارة الشديدة والرطوبة والشقوق الدقيقة والصدأ والتآكل والعفن ترفع فواتير التبريد والصيانة الدورية.",
+        prob_c2_t: "مركبات متطيرة (VOCs) وتركيبات ثابتة",
+        prob_c2_d: "تطلق الطلاءات التقليدية مركبات عضوية متطيرة وتعتمد معادلات موحدة لا تراعي اختلاف الظروف المناخية.",
+        prob_c3_t: "مخلفات نباتية بلا استثمار كافٍ",
+        prob_c3_d: "تُهدر كميات من المخلفات النباتية بدلاً من تحويلها إلى مواد بناء وعزل مستدامة عالية القيمة.",
+        sol_tag: "02 · الحل",
+        sol_title: "عازل مستدام واحد. أربع حمايات متكاملة.",
+        sol_sub: "مصمم للجدران والمعادن عبر تحويل المخلفات النباتية ودمج مستخلص اللبان العُماني لبيئة داخلية أنقى وأكثر راحة.",
+        sol_1_t: "عزل حراري فعّال",
+        sol_1_d: "يقلل انتقال الحرارة ويخفض استهلاك طاقة التبريد والانبعاثات المرتبطة بالتكييف.",
+        sol_2_t: "ترميم ذاتي للشقوق الدقيقة",
+        sol_2_d: "يعالج الخدوش والشقوق الدقيقة تلقائياً لإطالة عمر الأسطح وتقليل تكاليف الصيانة.",
+        sol_3_t: "مقاومة الصدأ والتآكل والعفن",
+        sol_3_d: "يحمي الجدران والمعادن من الصدأ والتآكل ونمو العفن في مختلف الظروف الجوية.",
+        sol_4_t: "مستخلص اللبان وخالٍ من VOCs",
+        sol_4_d: "خالٍ تماماً من المركبات العضوية المتطيرة مع مستخلص اللبان العُماني لتنقية الهواء الداخلي وتقليل التوتر.",
+        tech_tag1: "03أ · الاستشعار المناخي وتحديد الجرعة بالذكاء الاصطناعي",
+        tech_h1: "تحسين التركيبة والجرعة بناءً على البيانات",
+        tech_p1: "بدلاً من الاعتماد على نسب ثابتة في كل موقع، يجمع صوان بين حساسات الاستشعار المناخي ونموذج ذكاء اصطناعي يقرأ الظروف البيئية (مثل الحرارة والرطوبة) لتحديد الجرعة والنسبة المناسبة وتقليل هدر المواد.",
+        tech_l1: "<strong>الاستشعار المناخي:</strong> قراءة حرارة البيئة والرطوبة وظروف الموقع.",
+        tech_l2: "<strong>نموذج تحديد الجرعة:</strong> اقتراح نسب التركيبة والتطبيق الملائمة لكل منشأة.",
+        tech_l3: "<strong>تقليل الهدر:</strong> الحد من الإفراط في الاستخدام وتحسين الكفاءة الاقتصادية.",
+        tech_tag2: "03ب · النموذج الأولي الوظيفي والتحقق المخبري",
+        tech_h2: "نماذج مختبرة وجاهزة للتجارب الميدانية",
+        tech_p2: "يجمع نموذجنا الأولي الفعلي بين عينات الطلاء الحيوي المركب للجدران والمعادن وآلية الاستشعار وتحديد الجرعة.",
+        mvp_l1: "<strong>الفحوصات المخبرية:</strong> تحقق مخبري عبر تقنيتي FTIR و UV-Vis.",
+        mvp_l2: "<strong>الأسطح المستهدفة:</strong> مخصص للجدران والأسطح المعدنية.",
+        mvp_l3: "<strong>الخطوة التالية:</strong> استكمال ملف الملكية الفكرية وإطلاق التجارب التجارية (B2B).",
+        cmp_tag: "04 · الميزة التنافسية",
+        cmp_title: "مقارنة صوان بالطلاءات التقليدية",
+        cmp_sub: "حل مصمم للبناء المستدام، خفض كلفة الصيانة طويلة الأمد، وتحسين جودة البيئة الداخلية.",
+        th_feat: "المعيار",
+        th_conv: "الطلاءات التقليدية",
+        th_siwan: "صوان (طلاء حيوي + استشعار)",
+        r1_c1: "مصدر المواد الخام",
+        r1_c2: "تركيبات بتروكيماوية أو مستوردة",
+        r1_c3: "مخلفات نباتية معاد تدويرها + لبان عُماني",
+        r2_c1: "المركبات المتطيرة والصحة الداخلية",
+        r2_c2: "غالباً تحتوي على VOCs وروائح نفاذة",
+        r2_c3: "خالٍ من VOCs، صحي للإنسان، ينقي الهواء ويخفف التوتر",
+        r3_c1: "حماية الأسطح",
+        r3_c2: "وظيفة محدودة أو طبقة جامدة",
+        r3_c3: "عزل حراري + ترميم ذاتي + مضاد للصدأ والتآكل والعفن",
+        r4_c1: "تحديد الجرعة حسب المناخ",
+        r4_c2: "صيغة ثابتة موحدة للجميع",
+        r4_c3: "استشعار مناخي وتحديد الجرعة بالذكاء الاصطناعي",
+        tr_tag: "05 · الإنجازات والجوائز والأدلة المخبرية",
+        tr_title: "محطات التميز والبحث العلمي",
+        tr_sub: "حصدنا مراكز متقدمة في البحث العلمي والهاكثونات، مع اختبارات مخبرية واستعداد للتجارب التجارية.",
+        aw1_t: "يوم البحث العلمي",
+        aw1_d: "الحصول على المركز الأول تقديراً للابتكار العلمي وكفاءة المادة والأثر المستدام.",
+        aw2_t: "الهاكثونات والابتكار",
+        aw2_d: "تحقيق المركز الثاني في عدة هاكثونات، من بينها هاكثون وقد في جامعة السلطان قابوس.",
+        aw3_t: "فحوصات FTIR و UV-Vis والملكية الفكرية",
+        aw3_d: "مدعوم بفحوصات FTIR و UV-Vis وبحث عزل الرائحة وتجهيز ملف الملكية الفكرية.",
+        gal_1: "أضيفي صورة lab-results.jpg (فحوصات FTIR / UV-Vis والمختبر)",
+        gal_2: "أضيفي صورة awards-1.jpg (صور المركز الأول والهاكثونات)",
+        gal_3: "أضيفي صورة exhibition-1.jpg (صور المعارض ونماذج الطلاء)",
+        ft_desc: "بقيادة سارة عامر العويسي (الشريكة المؤسسة والرئيسة التنفيذية). نطوّر عوازل ذكية مستدامة ونظام استشعار لتحديد الجرعة من سلطنة عُمان.",
+        ft_contact: "التواصل والمنصات",
+        ft_rights: "© 2026 صوان (SIWAN). جميع الحقوق محفوظة.",
+        ft_loc: "سلطنة عُمان"
+      }
+    };
+
+    let currentLang = "en";
+    const toggleBtn = document.getElementById("langToggle");
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const isAr = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      document.body.classList.toggle("ar", isAr);
+      toggleBtn.textContent = translations[lang].langBtn;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "ar" : "en");
+    });
+  </script>
+</body>
+</html>
